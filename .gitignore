@@ -1,0 +1,12 @@
+*.env
+.env*
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.streamlit/
+*.log
+whatsapp_queue.json
+allowed_contacts.txt
+uploaded_files/
+PyWhatKit_DB.txt
+*.db

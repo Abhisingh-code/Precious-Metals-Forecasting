@@ -1,0 +1,9 @@
+numpy
+pandas
+scikit-learn
+prophet
+tensorflow
+matplotlib
+streamlit
+plotly
+jupyter
