@@ -1,3 +1,4 @@
+from pathlib import Path
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
@@ -18,7 +19,7 @@ def load_and_forecast(metal):
         "Silver": "silver_features.csv",
         "Platinum": "platinum_features.csv"
     }
-    df = pd.read_csv(file_map[metal])
+    df = pd.read_csv(Path(__file__).resolve().parent / 'Datasets' / file_map[metal])
     df['Date'] = pd.to_datetime(df['Date'])
     
     prophet_df = df[['Date', 'Close']].copy()
