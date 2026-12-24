@@ -32,11 +32,17 @@ MAPE (%) = mean(|Actual − Forecast| / |Actual|) × 100
 
 ## Report Snapshot
 
-- **Market Overview** — Historical prices and returns
-- **2027 Forecast** — Projected prices and uncertainty intervals
-- **Model Performance** — Errors and actual versus predicted prices
+### 1. Market Overview
 
-![Gold closing prices and forecast comparison](Dashboard-Screenshots/gold.png)
+![Gold, silver and platinum prices in INR, daily returns, year-to-date changes and historical trends from 2000 to 2026](Dashboard-Screenshots/01-overview.webp)
+
+### 2. 2027 Forecast
+
+![Prophet forecasts for gold, silver and platinum in March 2027 with 80% prediction intervals](Dashboard-Screenshots/02-2027-forecast.webp)
+
+### 3. Model Performance Comparison
+
+![Gold price predictions and errors for Prophet, Random Forest, LSTM and the last-close baseline from 14 September to 10 December 2026](Dashboard-Screenshots/03-model-comparison.webp)
 
 ## Insights
 
@@ -64,7 +70,7 @@ Random Forest narrowly beat the baseline for platinum. LSTM had higher errors th
 - [`evaluation.ipynb`](evaluation.ipynb) — Model training and evaluation
 - [`app.py`](app.py) — Interactive Prophet demo
 - [`Datasets/`](Datasets/) — Features, projections, predictions and evaluation scores
-- [`Dashboard-Screenshots/`](Dashboard-Screenshots/) — Dashboard preview
+- [`Dashboard-Screenshots/`](Dashboard-Screenshots/) — Three Power BI dashboard screenshots
 - [`requirements.txt`](requirements.txt) — Python dependencies
 
 <details>
