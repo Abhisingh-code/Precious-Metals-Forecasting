@@ -1,42 +1,48 @@
-# 📈 Precious Metals Price Forecasting | Python & Power BI
+# Precious Metals Price Forecasting
 
-I tested whether **Prophet, Random Forest and LSTM** could forecast gold, silver and platinum prices more accurately than carrying forward the last known closing price.
+### Dashboard Link
 
-### 📊 Project Overview
+[Watch the walkthrough](walkthrough.mp4)
 
-- **3 metals** | **3 forecasting models** | **1 baseline**
-- **63 shared trading dates** per metal from **14 September to 10 December 2026**
-- **Prophet** had the lowest percentage error for all three metals in this test.
+## Problem Statement
 
-### 🛠️ Tools & Skills
+Could a forecasting model beat the simple strategy of using the last observed closing price for gold, silver and platinum?
+
+I compared Prophet, Random Forest and LSTM against a last-close baseline for gold, silver and platinum.
 
 **Python | Pandas | Prophet | Scikit-learn | TensorFlow | Streamlit | Power BI**
 
-### 🔧 Key Work Performed
+### Steps followed
 
-- **Data preparation** — Aligned closing prices across trading dates and split the data chronologically.
-- **Feature engineering** — Calculated returns, lagged prices and moving averages over 7, 30 and 90 sessions.
-- **Model training** — Used 60-session sequences for the LSTM and fitted its scaler on training data only.
-- **Evaluation** — Compared MAE, RMSE and MAPE against the last closing price.
+- **Step 1.** Aligned closing prices across trading dates and split the data chronologically.
 
-### 📌 Dashboard Pages
+- **Step 2.** Calculated returns, lagged prices and moving averages over 7, 30 and 90 sessions.
+
+- **Step 3.** Used 60-session sequences for the LSTM and fitted its scaler on training data only.
+
+- **Step 4.** Compared MAE, RMSE and MAPE against the last closing price.
+
+- **Step 5.** Evaluated each model on the same **63 trading dates per metal**, from **14 September to 10 December 2026**. The forward projections are separate from this test.
+
+**Calculation**
+
+```text
+MAPE (%) = mean(|Actual − Forecast| / |Actual|) × 100
+```
+
+## Report Snapshot
 
 - **Market Overview** — Historical prices and returns
 - **2027 Forecast** — Projected prices and uncertainty intervals
 - **Model Performance** — Errors and actual versus predicted prices
 
-### 📂 Project Files
+![Gold closing prices and forecast comparison](Dashboard-Screenshots/gold.png)
 
-- [`walkthrough.mp4`](walkthrough.mp4) — Power BI dashboard walkthrough
-- [`evaluation.ipynb`](evaluation.ipynb) — Model training and evaluation
-- [`app.py`](app.py) — Interactive Prophet demo
-- [`Datasets/`](Datasets/) — Features, projections, predictions and evaluation scores
-- [`Dashboard-Screenshots/`](Dashboard-Screenshots/) — Dashboard preview
-- [`requirements.txt`](requirements.txt) — Python dependencies
+## Insights
 
-### 💡 Mean Absolute Percentage Error
+### [1] Forecast accuracy
 
-Lower values indicate smaller relative errors. The CSV stores MAPE as a fraction.
+Prophet had the lowest mean absolute percentage error for each metal. Lower values indicate smaller relative errors. The CSV stores these rates as fractions.
 
 | Metal | Prophet | Random Forest | LSTM | Last close |
 |---|---:|---:|---:|---:|
@@ -44,14 +50,22 @@ Lower values indicate smaller relative errors. The CSV stores MAPE as a fraction
 | Silver | 14.88% | 25.31% | 68.57% | 22.83% |
 | Platinum | 10.85% | 17.34% | 19.44% | 17.35% |
 
-Prophet beat the baseline for all three metals in this window. Random Forest and LSTM did not consistently beat it. One holdout cannot establish how the ranking will change across market cycles.
+### [2] Improvement over the last close
 
-<details>
-<summary>View dashboard preview</summary>
+Prophet reduced error by **3.67 percentage points for gold**, **7.95 for silver** and **6.50 for platinum**. Silver still had the largest percentage error.
 
-![Gold closing prices and forecast comparison](Dashboard-Screenshots/gold.png)
+### [3] Limits of the test
 
-</details>
+Random Forest narrowly beat the baseline for platinum. LSTM had higher errors than the baseline for all three metals. A single test period cannot establish future performance.
+
+## Project Files
+
+- [`walkthrough.mp4`](walkthrough.mp4) — Power BI dashboard walkthrough
+- [`evaluation.ipynb`](evaluation.ipynb) — Model training and evaluation
+- [`app.py`](app.py) — Interactive Prophet demo
+- [`Datasets/`](Datasets/) — Features, projections, predictions and evaluation scores
+- [`Dashboard-Screenshots/`](Dashboard-Screenshots/) — Dashboard preview
+- [`requirements.txt`](requirements.txt) — Python dependencies
 
 <details>
 <summary>Run the notebook and Streamlit app</summary>
@@ -62,7 +76,7 @@ Run `python -m streamlit run app.py` for the separate Prophet demonstration. It 
 
 </details>
 
-### 👤 Author
+### Author
 
 **Abhishek Singh Janawa**
 
